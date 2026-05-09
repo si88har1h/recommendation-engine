@@ -1,0 +1,12 @@
+services:
+  recommendation-api:
+    build: .
+    ports:
+      - "8003:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./models:/app/models
+    environment:
+      - MODEL_PATH=/app/models/als_model.pkl
+    restart: unless-stopped
